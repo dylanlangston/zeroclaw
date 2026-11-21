@@ -403,7 +403,7 @@ impl Tool for SpawnSubagentTool {
         ))
         .await;
 
-        // EPIC-A supervision: mirror the subagent's terminal state into the control-plane.
+        // Supervision: mirror the subagent's terminal state into the control-plane.
         if let Some(cp) = crate::control_plane::control_plane() {
             let (status, output, error) = match &run_result {
                 Ok(resp) => (
